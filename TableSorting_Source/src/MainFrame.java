@@ -265,38 +265,7 @@ public class MainFrame extends javax.swing.JFrame {
     }//GEN-LAST:event_btnDeleteActionPerformed
 
     private void btnSortActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSortActionPerformed
-    /*  Sort - Solution 1
-    MakeRowData objRowData;
-    Vector myVC = new Vector();
-    
-    //1. jTable1 -> myVC
-    for(int iRow = 0; iRow < jTable1.getRowCount(); iRow++){
-        if (jTable1.getValueAt(iRow, 0) != null){
-            objRowData = new MakeRowData();
-            objRowData.strMovie = jTable1.getValueAt(iRow, 1).toString();
-            objRowData.iGallery = Integer.parseInt(jTable1.getValueAt(iRow, 2).toString());
-            myVC.add(objRowData);
-        } else{
-            break;
-        }
-    }
-    
-    //2. Sorting
-    // 여기에 작성할 코드 알아야 됨
-    
-    //3. myVC -> jTable1
-    for(int idx = 0; idx < myVC.size(); idx++){
-        objRowData = (MakeRowData) myVC.get(idx);
-        jTable1.setValueAt(idx+1, idx, 0);
-        jTable1.setValueAt(objRowData.strMovie, idx, 1);
-        jTable1.setValueAt(objRowData.iGallery, idx, 2);
-    }
-    
-    //4. Initialize TextField
-    txtOrder.setText(null);                         // Initialize txtOrder
-    txtMovie.setText(null);                         // Initialize txtMovie
-    txtGallery.setText(null);                       // Initialize txtGallery*/
-    
+        
     TableRowSorter<TableModel> objSorter = new TableRowSorter<>(jTable1.getModel());
         jTable1.setRowSorter(objSorter);
         ArrayList<RowSorter.SortKey> Sortkeys = new ArrayList<>();
@@ -319,19 +288,7 @@ public class MainFrame extends javax.swing.JFrame {
         public String strMovie;
         public int iGallery;
     }
-    /* Sort - Solution 1
-    public class GalleryDescCompare implements Comparator {
-        public int compare(Object arg0, Object arg1){
-            //AScending(<):Descenging(>)
-            if(((MakeRowData)arg0).iGallery > ((MakeRowData)arg1).iGallery)
-                return -1;
-            else if(((MakeRowData)arg0).iGallery == ((MakeRowData)arg1).iGallery)
-                return Integer.compare(((MakeRowData)arg0).iGallery, ((MakeRowData)arg1).iGallery);
-            else
-                return 1;
-        }
-    }*/
-    
+        
     public static void main(String args[]) {
         /* Set the Nimbus look and feel */
         //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
